@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexgentech | نبذة تعريفية تفاعلية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Tech Professional (Light background with blue and orange/gold accents, inspired by the source PDF) -->
+    <!-- Application Structure Plan: A single-page, top-down scrolling application with a sticky navigation bar for easy access to sections. The structure is thematic: Hero, About, Services, Portfolio, and Contact. This design was chosen over a direct PDF-to-webpage conversion to create an interactive and guided user experience. Key interactions include clickable service cards that open modals with details, and tabs for switching between Vision/Mission/Goals and Partners/Clients. This approach organizes information concisely and encourages user exploration rather than passive reading. -->
+    <!-- Visualization & Content Choices: Report Info: Company Services -> Goal: Inform/Organize -> Viz/Presentation: Interactive grid of cards -> Interaction: Click to open a modal with details -> Justification: Prevents a long, cluttered page and focuses user attention on one service at a time. Library/Method: HTML/Tailwind/JS. | Report Info: Vision, Mission, Goals -> Goal: Inform/Organize -> Viz/Presentation: Tabbed content area -> Interaction: Click tabs to switch content -> Justification: Condenses related but distinct text blocks into a compact, interactive element. Library/Method: HTML/Tailwind/JS. | Report Info: Partners & Clients -> Goal: Organize/Show Relationships -> Viz/Presentation: Text-based logo grid within switchable tabs -> Interaction: Click tabs to toggle between Partners and Clients -> Justification: Separates two related lists for clarity, presented cleanly. Library/Method: HTML/Tailwind/JS. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .bg-gradient-custom {
+            background: linear-gradient(135deg, #0a192f 0%, #173a6e 100%);
+        }
+        .section-title {
+            position: relative;
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+            font-size: 2.25rem;
+            font-weight: 700;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            width: 80px;
+            height: 4px;
+            background-color: #f7a440;
+            border-radius: 2px;
+        }
+        .tab-active {
+            border-color: #f7a440 !important;
+            color: #f7a440 !important;
+            background-color: rgba(247, 164, 64, 0.1);
+        }
+        .modal {
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .modal-content {
+            transition: transform 0.3s ease;
+        }
+        #loading-indicator {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #f7a440;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <header id="header" class="bg-white shadow-md sticky top-0 z-50 transition-all duration-300">
+        <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <div class="text-2xl font-bold text-gray-800">
+                <a href="#hero">Nex<span class="text-blue-800">gen</span>tech</a>
+            </div>
+            <div class="hidden md:flex space-x-8 space-x-reverse items-center">
+                <a href="#about" class="text-gray-600 hover:text-blue-800 transition-colors">من نحن</a>
+                <a href="#services" class="text-gray-600 hover:text-blue-800 transition-colors">خدماتنا</a>
+                <a href="#portfolio" class="text-gray-600 hover:text-blue-800 transition-colors">شركاؤنا وعملاؤنا</a>
+                <a href="#contact" class="bg-blue-800 text-white py-2 px-4 rounded-lg hover:bg-blue-900 transition-colors">تواصل معنا</a>
+            </div>
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-gray-800 focus:outline-none">
+                    <span class="text-3xl">☰</span>
+                </button>
+            </div>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden bg-white py-4">
+            <a href="#about" class="block text-center py-2 px-4 text-sm text-gray-600 hover:bg-gray-100">من نحن</a>
+            <a href="#services" class="block text-center py-2 px-4 text-sm text-gray-600 hover:bg-gray-100">خدماتنا</a>
+            <a href="#portfolio" class="block text-center py-2 px-4 text-sm text-gray-600 hover:bg-gray-100">شركاؤنا وعملاؤنا</a>
+            <a href="#contact" class="block text-center py-2 px-4 text-sm text-gray-600 hover:bg-gray-100">تواصل معنا</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="bg-gradient-custom text-white h-[80vh] flex items-center">
+            <div class="container mx-auto px-6 text-center">
+                <h1 class="text-4xl md:text-6xl font-bold mb-4 leading-tight">ارتقِ بأعمالك مع حلول تقنية متقدمة</h1>
+                <p class="text-lg md:text-xl mb-8 max-w-3xl mx-auto text-gray-200">نقدم حلولاً متكاملة في أنظمة المراقبة، التيار الضعيف، والتقنيات الذكية لتبسيط حياتك التقنية.</p>
+                <a href="#services" class="bg-orange-500 text-white py-3 px-8 rounded-full text-lg font-semibold hover:bg-orange-600 transition-transform transform hover:scale-105">استكشف خدماتنا</a>
+            </div>
+        </section>
+
+        <section id="about" class="py-20">
+            <div class="container mx-auto px-6">
+                <h2 class="section-title text-center">أهلاً بك في Nexgentech</h2>
+                <p class="text-center text-gray-600 max-w-4xl mx-auto mb-12 text-lg">بفضل خبرتنا الواسعة، نطور حلولاً مبتكرة ومخصصة تلبى احتياجات الشركات والمؤسسات والمنازل الذكية. نوفر لك بنية تحتية تقنية آمنة وموثوقة تضمن لك الاتصال، الحماية، والكفاءة في عالمك الرقمي.</p>
+                <div class="max-w-3xl mx-auto bg-white rounded-lg shadow-lg p-2">
+                    <div class="flex justify-center border-b">
+                        <button data-tab="vision" class="tab-button tab-active flex-1 py-4 px-2 text-center font-semibold text-gray-500 border-b-2 border-transparent hover:border-orange-500 hover:text-orange-500 transition-colors">رؤيتنا</button>
+                        <button data-tab="mission" class="tab-button flex-1 py-4 px-2 text-center font-semibold text-gray-500 border-b-2 border-transparent hover:border-orange-500 hover:text-orange-500 transition-colors">مهمتنا</button>
+                        <button data-tab="goals" class="tab-button flex-1 py-4 px-2 text-center font-semibold text-gray-500 border-b-2 border-transparent hover:border-orange-500 hover:text-orange-500 transition-colors">أهدافنا</button>
+                    </div>
+                    <div class="p-6 text-gray-600 leading-relaxed">
+                        <div id="vision" class="tab-content">
+                            نطمح في Nexgentech الى ان نكون رواداً في رسم ملامح المستقبل الرقمي من خلال تقديم حلول ذكية وآمنة تعيد تعريف أسلوب الحياة والعمل. نتخيل عالماً تصبح فيه التكنولوجيا عنصراً اساسياً في تعزيز الامان، ورفع الكفاءة، وبناء بيئات متكاملة وذكية تسهم في تمكين المجتمعات والاعمال لتحقيق اقصى إمكاناتها.
+                        </div>
+                        <div id="mission" class="tab-content hidden">
+                            نسعى الى تقديم حلول تقنية متطورة في مجال الالكترونيات والتقنيات الذكية تعزز الامان، وتحسن الاتصال، وتوفر الراحة للمنازل والمؤسسات. نلتزم بتوفير منتجات وخدمات عالية الجودة في أنظمة المراقبة، البنية التحتية للشبكات، وحلول الاتمتة الذكية، مدعومة بالابتكار والكفاءة التقنية وتجربة عملاء استثنائية.
+                        </div>
+                        <div id="goals" class="tab-content hidden">
+                            <ul class="list-disc list-inside space-y-2">
+                                <li>تقديم حلول تقنية مبتكرة وموثوقة تعزز من مستوى الامان والاتصال.</li>
+                                <li>تحقيق رضا العملاء من خلال منتجات وخدمات عالية الجودة.</li>
+                                <li>مواكبة التطورات التكنولوجية لضمان تقديم احدث الحلول.</li>
+                                <li>بناء علاقات طويلة الأمد مع عملائنا وشركائنا قائمة على الثقة.</li>
+                                <li>دعم التحول الرقمي من خلال حلول متكاملة ومستدامة.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="py-20 bg-gray-100">
+            <div class="container mx-auto px-6">
+                <h2 class="section-title text-center">خدماتنا التقنية المتكاملة</h2>
+                <p class="text-center text-gray-600 max-w-4xl mx-auto mb-12 text-lg">نوفر حلولاً مبتكرة تهدف إلى تحسين جودة الحياة وتعزيز كفاءة الأعمال عبر مجموعة واسعة من الخدمات الذكية.</p>
+                <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                </div>
+                <div class="text-center mt-12">
+                    <button id="generate-ideas-btn" class="bg-blue-800 text-white py-3 px-8 rounded-full text-lg font-semibold hover:bg-blue-900 transition-colors transform hover:scale-105">
+                        ✨ احصل على أفكار لمشاريعك ✨
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="portfolio" class="py-20">
+            <div class="container mx-auto px-6">
+                <h2 class="section-title text-center">شركاؤنا وعملاؤنا</h2>
+                 <p class="text-center text-gray-600 max-w-4xl mx-auto mb-12 text-lg">نفخر بشراكاتنا الاستراتيجية وثقة عملائنا التي تدفعنا لتقديم الأفضل دائمًا.</p>
+                <div class="max-w-4xl mx-auto">
+                    <div class="flex justify-center border-b mb-8">
+                        <button data-portfolio-tab="partners" class="portfolio-tab-button tab-active flex-1 py-3 px-2 text-center font-semibold text-gray-500 border-b-2 border-transparent hover:border-orange-500 hover:text-orange-500 transition-colors">شركاء النجاح</button>
+                        <button data-portfolio-tab="clients" class="portfolio-tab-button flex-1 py-3 px-2 text-center font-semibold text-gray-500 border-b-2 border-transparent hover:border-orange-500 hover:text-orange-500 transition-colors">عملاؤنا</button>
+                    </div>
+                    <div id="partners" class="portfolio-tab-content">
+                        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6 text-center">
+                            <!-- Partners will be injected here by JS -->
+                        </div>
+                    </div>
+                    <div id="clients" class="portfolio-tab-content hidden">
+                        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6 text-center">
+                            <!-- Clients will be injected here by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="py-20 bg-gradient-custom text-white">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="section-title text-white">نسعد بتواصلكم معنا</h2>
+                <p class="text-gray-300 max-w-2xl mx-auto mb-10 text-lg">هل لديك مشروع أو استفسار؟ فريقنا جاهز لمساعدتك.</p>
+                <div class="flex flex-wrap justify-center gap-8 md:gap-12">
+                    <div class="flex items-center space-x-3 space-x-reverse">
+                        <span class="text-3xl text-orange-400">📍</span>
+                        <span class="text-lg">خلدا - شارع وصفي التل بجانب فندق بارك بلازا</span>
+                    </div>
+                    <div class="flex items-center space-x-3 space-x-reverse">
+                        <span class="text-3xl text-orange-400">📞</span>
+                        <a href="tel:+962795200998" class="text-lg hover:underline" dir="ltr">+962 79 520 0998</a>
+                    </div>
+                    <div class="flex items-center space-x-3 space-x-reverse">
+                        <span class="text-3xl text-orange-400">✉️</span>
+                        <a href="mailto:info@nxgntk.com" class="text-lg hover:underline">info@nxgntk.com</a>
+                    </div>
+                     <div class="flex items-center space-x-3 space-x-reverse">
+                        <span class="text-3xl text-orange-400">🌐</span>
+                        <a href="http://nxgntk.com" target="_blank" class="text-lg hover:underline">nxgntk.com</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer class="bg-gray-800 text-white py-6">
+        <div class="container mx-auto px-6 text-center text-gray-400">
+            <p>&copy; 2025 Nexgentech. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <div id="service-modal" class="modal invisible opacity-0 fixed inset-0 w-full h-full flex items-center justify-center bg-black bg-opacity-60 z-50">
+        <div class="modal-content transform -translate-y-10 bg-white rounded-lg shadow-2xl w-11/12 md:w-1/2 lg:w-1/3 p-8 text-center relative">
+            <button id="modal-close-button" class="absolute top-4 left-4 text-2xl text-gray-500 hover:text-gray-800">&times;</button>
+            <div id="modal-icon" class="text-6xl text-blue-800 mb-4"></div>
+            <h3 id="modal-title" class="text-2xl font-bold mb-4"></h3>
+            <p id="modal-description" class="text-gray-600"></p>
+        </div>
+    </div>
+    
+    <div id="ai-modal" class="modal invisible opacity-0 fixed inset-0 w-full h-full flex items-center justify-center bg-black bg-opacity-60 z-50">
+        <div class="modal-content transform -translate-y-10 bg-white rounded-lg shadow-2xl w-11/12 md:w-3/4 lg:w-1/2 p-8 text-right relative overflow-y-auto max-h-[90vh]">
+            <button id="ai-modal-close-button" class="absolute top-4 left-4 text-2xl text-gray-500 hover:text-gray-800">&times;</button>
+            <h3 class="text-2xl font-bold mb-4 text-center">أفكار لمشاريعك</h3>
+            <p id="ai-modal-loading" class="text-center text-gray-500 hidden items-center justify-center">
+                <span id="loading-indicator" class="ml-2"></span>
+                جاري توليد الأفكار...
+            </p>
+            <div id="ai-modal-content" class="text-gray-700 leading-loose"></div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const servicesData = [
+                {
+                    icon: '🧠',
+                    title: 'التحكم الذكي والأتمتة',
+                    description: 'تصميم وتنفيذ أنظمة أتمتة للمنازل والمباني والمصانع تشمل التحكم بالإضاءة، التكييف، الستائر، وخطوط الإنتاج لتحقيق أقصى درجات الراحة والأمان والكفاءة.'
+                },
+                {
+                    icon: '🛡️',
+                    title: 'أنظمة الأمن والمراقبة',
+                    description: 'تركيب أنظمة متطورة تشمل كاميرات المراقبة (CCTV)، أجهزة الإنذار، وأنظمة التحكم في الدخول، لضمان الحماية الكاملة للممتلكات.'
+                },
+                {
+                    icon: '💻',
+                    title: 'تطوير البرمجيات والتكامل',
+                    description: 'حلول مخصصة تشمل برمجة التطبيقات، تكامل الأنظمة، ودعم الطرف الثالث لتوفير بيئة عمل متكاملة ومتوافقة.'
+                },
+                {
+                    icon: '🔊',
+                    title: 'أنظمة الصوت الاحترافية',
+                    description: 'حلول صوتية متكاملة للمنازل، المساجد، المدارس، والقاعات، باستخدام تقنيات عالية الجودة لضمان وضوح ونقاء الصوت.'
+                },
+                {
+                    icon: '🌐',
+                    title: 'شبكات الاتصال والبنية التحتية',
+                    description: 'تصميم وتنفيذ شبكات قوية تشمل أجهزة الراوتر، تقوية شبكة Wi-Fi، وأنظمة الكابلات وحلول التيار المنخفض (Low Current).'
+                },
+                {
+                    icon: '🔌',
+                    title: 'خدمات التيار المنخفض',
+                    description: 'تنفيذ أنظمة التيار المنخفض ودعم حلول تكامل الأنظمة مع تكنولوجيا المعلومات لتوفير بيئة تشغيل ذكية وآمنة.'
+                },
+                {
+                    icon: '🔬',
+                    title: 'البحث والتطوير (R&D)',
+                    description: 'تقديم حلول تقنية مبتكرة من خلال فرق متخصصة في البحث والتطوير لمواكبة أحدث احتياجات السوق المتغيرة.'
+                },
+                {
+                    icon: '📱',
+                    title: 'توريد الأجهزة والملحقات',
+                    description: 'توفير مجموعة واسعة من الأجهزة مثل الحواسيب، اللابتوبات، والتابلت، بالإضافة إلى الملحقات الذكية كالساعات والسماعات.'
+                }
+            ];
+
+            const partnersData = ["HIKVISION", "Canon", "HDL", "NETGEAR", "ezviz", "UGREEN", "MERCUSYS", "PHILIPS", "tp-link", "DrayTek", "ZKTECO", "Lenovo", "HUAWEI", "IMICE", "BOYA", "AOC"];
+            const clientsData = ["دجاج الجزيرة", "ABA RESOURCES", "TRASIMENO COFFEE", "دجاج الطاحونة", "Domino's Pizza", "تاج النساء", "Spartan", "VTEL", "النوفل"];
+            
+            const servicesGrid = document.getElementById('services-grid');
+            servicesData.forEach(service => {
+                const card = document.createElement('div');
+                card.className = 'service-card bg-white p-8 rounded-lg shadow-lg text-center cursor-pointer hover:shadow-xl hover:-translate-y-2 transition-all duration-300';
+                card.innerHTML = `
+                    <div class="text-6xl mb-4">${service.icon}</div>
+                    <h3 class="text-xl font-bold mb-2">${service.title}</h3>
+                    <p class="text-gray-500">اعرف المزيد</p>
+                `;
+                card.addEventListener('click', () => openModal(service));
+                servicesGrid.appendChild(card);
+            });
+
+            const partnersContainer = document.querySelector('#partners .grid');
+            partnersData.forEach(partner => {
+                const item = document.createElement('div');
+                item.className = 'bg-gray-100 p-4 rounded-lg flex items-center justify-center h-24';
+                item.innerHTML = `<span class="font-semibold text-gray-600">${partner}</span>`;
+                partnersContainer.appendChild(item);
+            });
+            
+            const clientsContainer = document.querySelector('#clients .grid');
+            clientsData.forEach(client => {
+                const item = document.createElement('div');
+                item.className = 'bg-gray-100 p-4 rounded-lg flex items-center justify-center h-24';
+                item.innerHTML = `<span class="font-semibold text-gray-600">${client}</span>`;
+                clientsContainer.appendChild(item);
+            });
+
+            const modal = document.getElementById('service-modal');
+            const modalCloseButton = document.getElementById('modal-close-button');
+            const modalContent = document.querySelector('.modal-content');
+            
+            function openModal(service) {
+                document.getElementById('modal-icon').textContent = service.icon;
+                document.getElementById('modal-title').textContent = service.title;
+                document.getElementById('modal-description').textContent = service.description;
+                modal.classList.remove('invisible', 'opacity-0');
+                modalContent.classList.remove('-translate-y-10');
+            }
+
+            function closeModal() {
+                modal.classList.add('opacity-0');
+                modalContent.classList.add('-translate-y-10');
+                setTimeout(() => {
+                    modal.classList.add('invisible');
+                }, 300);
+            }
+
+            modalCloseButton.addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    tabButtons.forEach(btn => btn.classList.remove('tab-active'));
+                    button.classList.add('tab-active');
+                    const tabId = button.dataset.tab;
+                    tabContents.forEach(content => {
+                        content.id === tabId ? content.classList.remove('hidden') : content.classList.add('hidden');
+                    });
+                });
+            });
+            
+            const portfolioTabButtons = document.querySelectorAll('.portfolio-tab-button');
+            const portfolioTabContents = document.querySelectorAll('.portfolio-tab-content');
+            portfolioTabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    portfolioTabButtons.forEach(btn => btn.classList.remove('tab-active'));
+                    button.classList.add('tab-active');
+                    const tabId = button.dataset.portfolioTab;
+                    portfolioTabContents.forEach(content => {
+                        content.id === tabId ? content.classList.remove('hidden') : content.classList.add('hidden');
+                    });
+                });
+            });
+
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            const navLinks = document.querySelectorAll('#mobile-menu a, #header nav a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!mobileMenu.classList.contains('hidden')) {
+                         mobileMenu.classList.add('hidden');
+                    }
+                });
+            });
+            
+            // Gemini API Integration
+            const generateIdeasBtn = document.getElementById('generate-ideas-btn');
+            const aiModal = document.getElementById('ai-modal');
+            const aiModalCloseButton = document.getElementById('ai-modal-close-button');
+            const aiModalContent = document.getElementById('ai-modal-content');
+            const aiModalLoading = document.getElementById('ai-modal-loading');
+
+            async function getProjectIdeas() {
+                aiModalContent.innerHTML = '';
+                aiModalLoading.classList.remove('hidden');
+                aiModalLoading.style.display = 'flex';
+
+                const apiKey = "";
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+                
+                const prompt = `
+                بناءً على الخدمات التالية التي تقدمها شركة تقنية، قم بتقديم 3 أفكار لمشاريع متكاملة للعملاء. لكل فكرة مشروع، اذكر ما هي الخدمات التي يمكن دمجها من القائمة أدناه لإنشاء حل متكامل.
+                
+                الخدمات:
+                1. التحكم الذكي والأتمتة
+                2. أنظمة الأمن والمراقبة
+                3. تطوير البرمجيات والتكامل
+                4. أنظمة الصوت الاحترافية
+                5. شبكات الاتصال والبنية التحتية
+                6. خدمات التيار المنخفض
+                7. البحث والتطوير (R&D)
+                8. توريد الأجهزة والملحقات
+                
+                تنسيق الإجابة يجب أن يكون على شكل قائمة مرقمة.
+                `;
+
+                try {
+                    const payload = {
+                        contents: [{ parts: [{ text: prompt }] }],
+                    };
+                    
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+
+                    const result = await response.json();
+                    const generatedText = result.candidates[0].content.parts[0].text;
+                    
+                    aiModalContent.innerHTML = generatedText.replace(/\n/g, '<br>');
+
+                } catch (error) {
+                    console.error("Failed to generate project ideas:", error);
+                    aiModalContent.innerHTML = '<p class="text-red-500">حدث خطأ أثناء تحميل الأفكار. يرجى المحاولة مرة أخرى.</p>';
+                } finally {
+                    aiModalLoading.classList.add('hidden');
+                    aiModalLoading.style.display = 'none';
+                }
+            }
+
+            generateIdeasBtn.addEventListener('click', () => {
+                aiModal.classList.remove('invisible', 'opacity-0');
+                getProjectIdeas();
+            });
+            
+            aiModalCloseButton.addEventListener('click', () => {
+                aiModal.classList.add('opacity-0');
+                setTimeout(() => {
+                    aiModal.classList.add('invisible');
+                }, 300);
+            });
+            
+            aiModal.addEventListener('click', (e) => {
+                if (e.target === aiModal) {
+                    aiModal.classList.add('opacity-0');
+                    setTimeout(() => {
+                        aiModal.classList.add('invisible');
+                    }, 300);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
